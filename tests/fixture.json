@@ -1,0 +1,43 @@
+{
+  "sampleKind": "none",
+  "sampleFile": "sample.txt",
+  "sampleOptions": {},
+  "mock": {
+    "/rest/loan_interest_rate": {
+      "date": "2026-11-14",
+      "rates": [
+        {
+          "term": "수은채 유통수익률 1개월",
+          "rate": 3.17
+        },
+        {
+          "term": "1년",
+          "rate": 3.9
+        }
+      ],
+      "cost": 10
+    }
+  },
+  "expect": {
+    "구분": "수은채 유통수익률 1개월",
+    "금리(%)": 3.17
+  },
+  "expectedRows": [
+    {
+      "구분": "수은채 유통수익률 1개월",
+      "금리(%)": 3.17,
+      "처리상태": "완료",
+      "변동": "신규"
+    },
+    {
+      "구분": "1년",
+      "금리(%)": 3.9,
+      "처리상태": "완료",
+      "변동": "신규"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/loan_interest_rate"
+  ],
+  "expectedFirstParams": {}
+}

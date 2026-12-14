@@ -1,0 +1,66 @@
+{
+  "id": "apick-loan-rate-tracker",
+  "bin": "loan-rate-tracker",
+  "title": "금리 지표 변동 추적",
+  "description": "기준일의 금리 지표를 표로 저장하고 지난 실행 대비 바뀐 항목을 알려 줍니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "date",
+      "help": "기준일 YYYY-MM-DD",
+      "normalize": "date"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/loan_interest_rate",
+      "params": {
+        "date": "{opt.date}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "구분",
+      "path": [
+        "term"
+      ]
+    },
+    {
+      "name": "금리(%)",
+      "path": [
+        "rate"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "rates"
+    ]
+  },
+  "summary": [
+    {
+      "type": "changed",
+      "title": "변동 항목"
+    },
+    {
+      "type": "max",
+      "col": "금리(%)",
+      "title": "최고 금리"
+    }
+  ],
+  "watch": {
+    "key": [
+      "구분"
+    ],
+    "fields": [
+      "금리(%)"
+    ],
+    "markFirstRun": true
+  },
+  "noInputColumn": true
+}
